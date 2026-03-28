@@ -1,0 +1,20 @@
+:root {
+        --primary-green: #10B981;
+        --light-green: #ECFDF5;
+        --dark-green: #047857;
+        --text-secondary: #6B7280;
+        --surface-white: #FFFFFF;
+        --surface-light: #F9FAFB;
+        --border-light: #E5E7EB;
+        --card-bg: #ffffff;
+
+        --error-red: #EF4444;
+        --error-bg: #FEF2F2;
+        --success-green: #10B981;
+        --success-bg: #ECFDF5;
+        --text-dark: #1f2937;
+        --text-muted: #6b7280;  
+        --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-quick: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }

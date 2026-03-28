@@ -1,0 +1,452 @@
+    .contacts-page {
+        min-height: 90vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+
+    }
+
+    .contacts-wrapper {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: stretch;
+        gap: 40px;
+        min-height: 0;
+        height: auto;
+    }
+
+    .contacts-card {
+        flex: 1;
+        background: var(--surface-white);
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 
+            0 4px 6px -1px rgba(0, 0, 0, 0.05),
+            0 10px 15px -3px rgba(0, 0, 0, 0.08),
+            0 20px 25px -5px rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border-light);
+        backdrop-filter: blur(10px);
+        transition: var(--transition-base);
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        max-height: 85vh;
+        position: relative;
+        z-index: 1;
+    }
+
+    .contacts-header {
+        text-align: center;
+        margin-bottom: 40px;
+        flex-shrink: 0;
+    }
+
+    .contacts-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.025em;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+
+    .contacts-subtitle {
+        color: var(--text-secondary);
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 1.5;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .contact-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        flex: 1;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 24px;
+        border-radius: 16px;
+        background: var(--surface-light);
+        border: 1px solid transparent;
+        transition: var(--transition-base);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        height: fit-content;
+        min-height: 120px;
+    }
+
+    .contact-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 0;
+        background: var(--primary-green);
+        transition: height 0.3s ease;
+    }
+
+    .contact-item:hover {
+        background: var(--surface-white);
+        border-color: var(--border-light);
+        transform: translateY(-2px);
+    }
+
+    .contact-item:hover::before {
+        height: 100%;
+    }
+
+    .contact-item:hover .contact-icon {
+        transform: scale(1.1);
+        background: var(--primary-green);
+        color: white;
+    }
+
+    .contact-icon-wrapper {
+        flex-shrink: 0;
+    }
+
+    .contact-icon {
+        font-size: 1.5rem;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface-white);
+        color: var(--primary-green);
+        border-radius: 12px;
+        transition: var(--transition-base);
+        border: 1px solid var(--border-light);
+    }
+
+    .contact-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .contact-value {
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 1.4;
+        transition: var(--transition-base);
+        word-break: break-word;
+    }
+
+    .contact-value a {
+        color: inherit;
+        text-decoration: none;
+        position: relative;
+        display: inline-block;
+    }
+
+    .contact-value a::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-green);
+        transition: width 0.3s ease;
+    }
+
+    .contact-value a:hover::after {
+        width: 100%;
+    }
+
+    .contact-value a:hover {
+        color: var(--primary-green);
+    }
+
+    /* Map Section */
+    .map-section {
+        flex: 1;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 
+            0 4px 6px -1px rgba(0, 0, 0, 0.05),
+            0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-light);
+        background: var(--surface-white);
+        height: auto;
+        max-height: 85vh;
+        position: relative;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+        border-radius: 24px;
+        z-index: 1;
+    }
+
+    .map-controls {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .map-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+        font-size: 1.25rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition-base);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .map-btn:hover {
+        background: var(--primary-green);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .map-marker-popup {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        padding: 8px 0;
+    }
+
+    .map-marker-popup h3 {
+        color: var(--text-primary);
+        margin: 0 0 8px 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .map-marker-popup p {
+        color: var(--text-secondary);
+        margin: 4px 0;
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .map-marker-popup .btn-directions {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 16px;
+        background: var(--primary-green);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: var(--transition-base);
+    }
+
+    .map-marker-popup .btn-directions:hover {
+        background: var(--dark-green);
+        transform: translateY(-1px);
+    }
+
+    .leaflet-control-zoom {
+        border: 1px solid var(--border-light) !important;
+        border-radius: 10px !important;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+    }
+
+    .leaflet-control-zoom a {
+        background: white !important;
+        color: var(--text-primary) !important;
+        border-bottom: 1px solid var(--border-light) !important;
+        width: 40px !important;
+        height: 40px !important;
+        line-height: 40px !important;
+        font-size: 1.25rem !important;
+        transition: var(--transition-base) !important;
+    }
+
+    .leaflet-control-zoom a:hover {
+        background: var(--surface-light) !important;
+    }
+
+    .leaflet-control-zoom a:first-child {
+        border-radius: 10px 10px 0 0 !important;
+    }
+
+    .leaflet-control-zoom a:last-child {
+        border-radius: 0 0 10px 10px !important;
+        border-bottom: none !important;
+    }
+
+    /* Анимации */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .contacts-card,
+    .map-section {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1200px) {
+        .contacts-wrapper {
+            max-width: 95%;
+        }
+        
+        .contact-list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .contacts-wrapper {
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .contacts-card,
+        .map-section {
+            max-height: none;
+            height: auto;
+        }
+        
+        .map-section {
+            height: 400px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contacts-page {
+            padding: 15px;
+            margin: 0;
+            width: 100%;
+        }
+        
+        .contacts-card {
+            padding: 30px 20px;
+            border-radius: 20px;
+        }
+        
+        .contacts-title {
+            font-size: 2rem;
+        }
+        
+        .contacts-subtitle {
+            font-size: 1rem;
+        }
+        
+        .contact-item {
+            padding: 20px;
+            gap: 16px;
+            min-height: 100px;
+        }
+        
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            font-size: 1.25rem;
+        }
+        
+        .contact-value {
+            font-size: 1rem;
+        }
+        
+        .map-controls {
+            top: 15px;
+            right: 15px;
+        }
+        
+        .map-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 1.1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .contacts-page {
+            padding: 10px;
+        }
+        
+        .contacts-card {
+            padding: 25px 16px;
+        }
+        
+        .contacts-title {
+            font-size: 1.75rem;
+        }
+        
+        .contact-item {
+            padding: 16px;
+            gap: 12px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .map-section {
+            height: 350px;
+        }
+        
+        .leaflet-control-zoom {
+            display: none;
+        }
+    }
+
+    /* Стили для скроллбара */
+    .contact-list::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .contact-list::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 3px;
+    }
+
+    .contact-list::-webkit-scrollbar-thumb {
+        background: var(--border-light);
+        border-radius: 3px;
+    }
+
+    .contact-list::-webkit-scrollbar-thumb:hover {
+        background: var(--text-secondary);
+    }
